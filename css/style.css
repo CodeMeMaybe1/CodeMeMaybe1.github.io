@@ -243,7 +243,8 @@ button { font: inherit; color: inherit; }
 
 /* Foto/Illustration-Regler */
 .compare { display: grid; gap: var(--space-16); }
-.compare__frame { position: relative; aspect-ratio: 4 / 5; margin-inline: auto; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-surface-2); --pos: 50%; touch-action: pan-y; }
+.compare__frame { position: relative; aspect-ratio: 4 / 5; margin-inline: auto; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-surface-2); --pos: 50%; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.compare__frame img { -webkit-user-drag: none; }
 .compare__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .compare__after { clip-path: inset(0 0 0 var(--pos)); }
 .compare__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--color-text-primary); pointer-events: none; }
@@ -254,7 +255,7 @@ button { font: inherit; color: inherit; }
   font: 500 14px/20px var(--font-sans); pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,.35);
 }
 .compare__frame.is-edge .compare__line { opacity: 0; }
-.compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } /* Ziehen übernimmt main.js, Tastatur geht weiter über den Regler */
 .compare__range:focus-visible + .compare__handle { outline: 2px solid var(--color-text-primary); outline-offset: 3px; }
 .compare__labels { display: flex; justify-content: space-between; color: var(--color-text-muted); }
 

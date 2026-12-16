@@ -22,7 +22,36 @@ document.querySelectorAll("[data-compare]").forEach((frame) => {
     frame.style.setProperty("--pos", range.value + "%");
     frame.classList.toggle("is-edge", range.value <= 1 || range.value >= 99);
   };
-  range.addEventListener("input", () => { update(); frame.closest(".compare")?.classList.add("is-touched"); });
+  const touched = () => frame.closest(".compare")?.classList.add("is-touched");
+  range.addEventListener("input", () => { update(); touched(); });
+
+  // Ziehen mit Maus und Finger: überall im Bild, nicht nur am Knopf
+  let start = null;     // wo der Finger/die Maus aufgesetzt hat
+  let dragging = false;
+  const moveTo = (x) => {
+    const box = frame.getBoundingClientRect();
+    range.value = Math.round(Math.min(100, Math.max(0, ((x - box.left) / box.width) * 100)));
+    update();
+    touched();
+  };
+  frame.addEventListener("pointerdown", (ev) => {
+    start = { x: ev.clientX, y: ev.clientY };
+    // Maus: sofort ziehen. Finger: erst wenn klar seitlich gewischt wird (sonst soll die Seite scrollen)
+    if (ev.pointerType === "mouse") { dragging = true; frame.setPointerCapture(ev.pointerId); moveTo(ev.clientX); }
+  });
+  frame.addEventListener("pointermove", (ev) => {
+    if (!start) return;
+    if (!dragging) {
+      const dx = Math.abs(ev.clientX - start.x), dy = Math.abs(ev.clientY - start.y);
+      if (dx > 6 && dx > dy) { dragging = true; frame.setPointerCapture(ev.pointerId); }
+    }
+    if (dragging) moveTo(ev.clientX);
+  });
+  let wasDrag = false;
+  frame.addEventListener("click", (ev) => { if (!wasDrag) moveTo(ev.clientX); wasDrag = false; }); // kurz antippen springt dorthin
+  const stop = () => { wasDrag = dragging; dragging = false; start = null; };
+  frame.addEventListener("pointerup", stop);
+  frame.addEventListener("pointercancel", stop); // z. B. wenn man doch nach oben/unten scrollt
   update();
 });
 
