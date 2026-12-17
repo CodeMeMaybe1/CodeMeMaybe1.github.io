@@ -86,7 +86,9 @@ if (themeBtn) {
   const meta = document.querySelector('meta[name="theme-color"]');
   const apply = (t) => {
     root.dataset.theme = t;
-    themeBtn.setAttribute("aria-label", t === "light" ? "Dunkles Design einschalten" : "Helles Design einschalten");
+    const label = t === "light" ? "Dunkles Design einschalten" : "Helles Design einschalten";
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.title = label; // Hinweis beim Drüberfahren mit der Maus
     if (meta) meta.setAttribute("content", t === "light" ? "#faf8fc" : "#131117");
   };
   apply(root.dataset.theme === "light" ? "light" : "dark");

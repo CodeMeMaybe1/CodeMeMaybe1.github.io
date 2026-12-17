@@ -93,9 +93,10 @@ button { font: inherit; color: inherit; }
 .section { padding-block: var(--section-pad); }
 .section--alt { background: var(--color-bg-surface); }
 .stack > * + * { margin-top: var(--flow, var(--space-48)); }
-.row { display: grid; gap: var(--space-24); grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); align-items: start; }
+.row { display: grid; gap: var(--space-24); grid-template-columns: var(--tpl, repeat(var(--cols, 2), minmax(0, 1fr))); align-items: start; }
 .row--stretch { align-items: stretch; }
-@media (max-width: 900px) { .row { --cols: 1 !important; } }
+.row--center { align-items: center; }
+@media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
 
 /* ---------- Navigation ---------- */
 .nav {
@@ -188,9 +189,12 @@ button { font: inherit; color: inherit; }
 .project__cta:hover, .mini-project__cta:hover { text-decoration: underline; text-underline-offset: 4px; }
 .project__cta::after { content: ""; position: absolute; inset: 0; }   /* ganze Karte klickbar */
 .project .role-box { width: 100%; }
-@media (max-width: 900px) {
+/* Unter 1100 px: Bild oben in voller Breite, damit die Screens groß und gut erkennbar bleiben */
+@media (max-width: 1100px) {
   .project { grid-template-columns: 1fr; }
-  .project__media { aspect-ratio: 620 / 460; }
+  .project__media { aspect-ratio: 1240 / 900; }
+}
+@media (max-width: 900px) {
   .project__body { padding: var(--space-32) var(--space-24); }
 }
 
@@ -244,8 +248,7 @@ button { font: inherit; color: inherit; }
 /* Foto/Illustration-Regler */
 .compare { display: grid; gap: var(--space-16); }
 .compare__frame { position: relative; aspect-ratio: 4 / 5; margin-inline: auto; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-surface-2); --pos: 50%; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.compare__frame img { -webkit-user-drag: none; }
-.compare__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.compare__frame img { -webkit-user-drag: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .compare__after { clip-path: inset(0 0 0 var(--pos)); }
 .compare__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--color-text-primary); pointer-events: none; }
 .compare__handle {
@@ -410,9 +413,10 @@ html, body { overflow-x: clip; }
 }
 .theme-toggle:hover { background: var(--color-bg-surface-2); }
 .theme-toggle svg { width: 20px; height: 20px; }
-.theme-toggle .sun { display: none; }
-:root[data-theme="light"] .theme-toggle .sun { display: block; }
-:root[data-theme="light"] .theme-toggle .moon { display: none; }
+/* Zeigt, wohin man umschaltet: im dunklen Modus die Sonne, im hellen der Mond */
+.theme-toggle .moon { display: none; }
+:root[data-theme="light"] .theme-toggle .moon { display: block; }
+:root[data-theme="light"] .theme-toggle .sun { display: none; }
 .nav__end { display: flex; align-items: center; gap: var(--space-12); }
 
 /* ---------- Feinschliff ---------- */
@@ -473,7 +477,7 @@ html, body { overflow-x: clip; }
 
 /* Kleine Hilfsklassen statt Inline-Styles (Werte aus dem 8er-Raster) */
 .d-block { display: block; }
-.mt-8 { margin-top: var(--space-8); } .mt-12 { margin-top: var(--space-12); } .mt-16 { margin-top: var(--space-16); } .mt-32 { margin-top: var(--space-32); }
+.mt-12 { margin-top: var(--space-12); } .mt-16 { margin-top: var(--space-16); } .mt-32 { margin-top: var(--space-32); }
 .mb-12 { margin-bottom: var(--space-12); } .mb-16 { margin-bottom: var(--space-16); }
 .t-h4 { font: 600 18px/26px var(--font-sans); color: var(--color-text-primary); }
 .next__label { display: block; margin-bottom: var(--space-4); }
