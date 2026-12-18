@@ -243,7 +243,10 @@ button { font: inherit; color: inherit; }
 .hero__text .tag { max-width: 100%; }
 .hero__text .btn-row { margin-top: var(--space-8); }
 @media (max-width: 1100px) { .compass--hero { width: 620px; height: 620px; } .hero { grid-template-columns: minmax(0,1fr) minmax(0,300px); gap: var(--space-48); padding-block: var(--space-64); } }
-@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero__slider { max-width: 340px; } }
+/* Tablet: Foto bleibt rechts neben dem Text, damit rechts kein leerer Raum entsteht */
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: var(--space-32); } }
+/* Handy: Foto unter dem Text, mittig */
+@media (max-width: 600px) { .hero { grid-template-columns: 1fr; } .hero__slider { max-width: 340px; width: 100%; justify-self: center; } }
 
 /* Foto/Illustration-Regler */
 .compare { display: grid; gap: var(--space-16); }
@@ -260,7 +263,8 @@ button { font: inherit; color: inherit; }
 .compare__frame.is-edge .compare__line { opacity: 0; }
 .compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } /* Ziehen übernimmt main.js, Tastatur geht weiter über den Regler */
 .compare__range:focus-visible + .compare__handle { outline: 2px solid var(--color-text-primary); outline-offset: 3px; }
-.compare__labels { display: flex; justify-content: space-between; color: var(--color-text-muted); }
+.compare__labels { display: flex; justify-content: space-between; gap: var(--space-12); color: var(--color-text-muted); }
+.compare__labels span:last-child { text-align: right; }
 
 .section-title { display: grid; gap: var(--space-16); max-width: 800px; }
 
@@ -341,6 +345,31 @@ button { font: inherit; color: inherit; }
 .footer__inner { display: flex; justify-content: space-between; gap: var(--space-16); flex-wrap: wrap; padding-block: var(--space-32); color: var(--color-text-muted); }
 .footer a { color: inherit; text-decoration: none; }
 .footer a:hover { color: var(--color-text-primary); }
+/* Schlafende Katze neben „Nach oben“: wacht beim Drüberfahren auf, springt beim Klicken mit nach oben */
+.footer__top { display: inline-flex; align-items: center; gap: var(--space-8); }
+.foot-cat { display: block; width: 62px; height: 34px; margin-top: -14px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
+.foot-cat svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 .6px var(--compass-a)) drop-shadow(0 0 3px rgb(217 139 232 / .5)); }
+.foot-cat ellipse.cat__fur:first-of-type { transform-box: fill-box; transform-origin: 50% 100%; animation: cat-breathe 3.2s ease-in-out infinite; }
+@keyframes cat-breathe { 50% { transform: scaleY(1.06); } }
+.foot-cat__tail { transform-box: fill-box; transform-origin: 12% 0%; animation: cat-tail-sleep 4s ease-in-out infinite; } /* Drehpunkt am Schwanzansatz, damit die Spitze zuckt */
+@keyframes cat-tail-sleep { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-3deg); } 90% { transform: rotate(1.5deg); } }
+.foot-cat__awake { opacity: 0; }
+.foot-cat__zzz text { font: 600 5px var(--font-sans); fill: var(--compass-a); opacity: 0; animation: cat-zzz 3s ease-in-out infinite; }
+.foot-cat__zzz text:nth-child(2) { animation-delay: 1s; }
+.foot-cat__zzz text:nth-child(3) { animation-delay: 2s; }
+@keyframes cat-zzz { 0% { opacity: 0; transform: translate(0, 2px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(1.5px, -3px); } }
+.foot-cat__ears { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .25s; }
+.footer__top:hover .foot-cat__sleep, .foot-cat.is-awake .foot-cat__sleep { opacity: 0; }
+.footer__top:hover .foot-cat__awake, .foot-cat.is-awake .foot-cat__awake { opacity: 1; }
+.footer__top:hover .foot-cat__ears, .foot-cat.is-awake .foot-cat__ears { transform: translateY(-.8px) scaleY(1.1); }
+.footer__top:hover .foot-cat__zzz, .foot-cat.is-awake .foot-cat__zzz { display: none; }
+.foot-cat.is-jump { transform: translateY(-28px); opacity: 0; transition-timing-function: cubic-bezier(.3, 0, .6, 1); }
+:root[data-theme="light"] .foot-cat__zzz text { fill: var(--compass-b); }
+@media (prefers-reduced-motion: reduce) {
+  .foot-cat ellipse.cat__fur:first-of-type, .foot-cat__zzz text, .foot-cat__tail { animation: none; }
+  .foot-cat__zzz text { opacity: .7; }
+  .foot-cat { transition: none; }
+}
 
 /* ---------- Impressum ---------- */
 .legal { padding-block: var(--space-96); max-width: 720px; }
@@ -361,10 +390,10 @@ html, body { overflow-x: clip; }
 #kontakt { position: relative; overflow: hidden; }
 .compass--contact { width: 520px; height: 520px; right: -140px; bottom: -180px; }
 .hero > *:not(.compass), #kontakt > .wrap { position: relative; z-index: 1; }
-.compass--hero { width: 760px; height: 760px; left: 50%; top: 50%; translate: -50% -50%; --wm-op: .1; --wm-peak: .3; --needle: var(--color-text-primary); opacity: var(--wm-op); z-index: 0; }
+.compass--hero { width: 760px; height: 760px; left: 50%; top: 50%; translate: -50% -50%; --wm-op: .1; opacity: var(--wm-op); z-index: 0; }
 @keyframes compass-spin { to { rotate: 360deg; } }
 :root[data-theme="light"] .compass--contact { opacity: .35; }
-:root[data-theme="light"] .compass--hero { --wm-op: .35; --wm-peak: .55; --needle: var(--color-accent-default); }
+:root[data-theme="light"] .compass--hero { --wm-op: .35; }
 :root[data-theme="light"] .compass--logo { --compass-a: #dcb2e8; --compass-b: #a95cc0; }
 @media (max-width: 760px) { .compass--hero { width: 520px; height: 520px; top: 30%; } }
 
@@ -408,7 +437,7 @@ html, body { overflow-x: clip; }
 .theme-toggle {
   display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; border-radius: var(--radius-full);
-  border: 1px solid var(--color-border-default); background: transparent;
+  border: 1px solid var(--color-border-default); background: var(--color-bg-base);
   color: var(--color-text-primary); cursor: pointer; transition: background-color .2s, transform .3s;
 }
 .theme-toggle:hover { background: var(--color-bg-surface-2); }
@@ -491,3 +520,69 @@ html, body { overflow-x: clip; }
 .seeking dt { font: 600 12px/24px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); }
 .seeking dd { margin: 0; }
 @media (max-width: 480px) { .seeking > div { grid-template-columns: 1fr; gap: 0; } }
+
+/* Kleine Katze am Hell/Dunkel-Schalter: versteckt sich dahinter, schaut hervor, läuft beim Umschalten einmal rundherum */
+.cat-spot { position: relative; display: inline-flex; }
+.cat-spot .theme-toggle { position: relative; z-index: 1; }
+.cat, .cat-paws, .cat-orbit { position: absolute; pointer-events: none; }
+.cat svg, .cat-paws svg, .cat-orbit svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cat { left: 50%; top: 0; width: 30px; height: 22px; margin-left: -15px; z-index: 0; transform: translateY(18px); transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+.cat-paws { left: 50%; top: -2px; width: 18px; height: 7px; margin-left: -9px; z-index: 2; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .3s; }
+/* Neon-Stil wie die Katze in der Illustration: dunkles Fell, leuchtende lila Kontur */
+.cat svg, .cat-paws svg, .cat-orbit svg, .nav-cat svg { filter: drop-shadow(0 0 .6px var(--compass-a)) drop-shadow(0 0 3px rgb(217 139 232 / .5)); }
+.cat__fur { fill: #151019; stroke: var(--compass-a); stroke-width: 1; stroke-linejoin: round; }
+.cat__line { fill: none; stroke: var(--compass-a); stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; }
+.cat__whisker { fill: none; stroke: var(--compass-a); stroke-width: .45; stroke-linecap: round; opacity: .85; }
+.cat__mark { fill: var(--compass-a); }
+.cat__tail { fill: none; stroke: var(--compass-a); stroke-width: 1.1; stroke-linecap: round; }
+/* hell: kräftigere Kontur, damit sie auf Weiß gut sichtbar ist */
+:root[data-theme="light"] :is(.cat__fur, .cat__line, .cat__whisker, .cat__tail) { stroke: var(--compass-b); }
+:root[data-theme="light"] .cat__mark { fill: var(--compass-b); }
+:root[data-theme="light"] .cat__fur { fill: #fdf9fe; }
+:root[data-theme="light"] :is(.cat, .cat-paws, .cat-orbit, .nav-cat, .foot-cat) svg { filter: drop-shadow(0 0 1.5px rgb(169 92 192 / .3)); }
+.cat-spot.is-peeking .cat { transform: translateY(-19px); }
+.cat-spot.is-peeking .cat-paws { opacity: 1; transform: none; transition-delay: .15s; }
+.cat-orbit { inset: 0; z-index: 2; opacity: 0; }
+.cat-orbit svg { position: absolute; left: 50%; top: -22px; width: 34px; height: 23px; margin-left: -17px; }
+.cat-spot.is-running .cat-orbit { animation: cat-orbit 1.4s cubic-bezier(.45, 0, .55, 1); }
+.cat-spot.is-running .cat__legs { animation: cat-stride .26s ease-in-out infinite alternate; }
+.cat-spot.is-running .cat__leg-f { animation-delay: -.26s; }
+@keyframes cat-orbit { 0% { opacity: 0; transform: rotate(-20deg); } 12%, 88% { opacity: 1; } 100% { opacity: 0; transform: rotate(340deg); } }
+/* Beine schwingen weich vor und zurück, vorne und hinten gegengleich */
+.cat__legs { transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes cat-stride { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+/* Katze, die beim Laden über die Leiste spaziert */
+.nav-cat { position: absolute; left: 0; bottom: 0; width: 34px; height: 23px; pointer-events: none; opacity: 0; transition: opacity .3s; will-change: transform; }
+.nav-cat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.nav-cat.is-shown { opacity: 1; }
+.nav-cat.is-walking .cat__legs { animation: cat-stride .32s ease-in-out infinite alternate; }
+.nav-cat.is-walking .cat__leg-f { animation-delay: -.32s; }
+.nav-cat.is-walking svg { animation: cat-bob .32s ease-in-out infinite alternate; }
+@keyframes cat-bob { from { translate: 0 0; } to { translate: 0 -1.6px; } }
+.nav-cat:not(.is-walking) .cat__tail { animation: cat-tail 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 100% 100%; }
+@keyframes cat-tail { 50% { transform: rotate(-12deg); } }
+.cat-spot.is-away .cat, .cat-spot.is-away .cat-paws { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-cat { display: none; }
+  .cat, .cat-paws { transition: none; }
+  .cat-spot.is-running .cat-orbit, .cat-spot.is-running .cat__legs { animation: none; }
+}
+
+/* Verstecktes Mini-Spiel „Sterne fangen“ (öffnet sich über die schlafende Katze) */
+.foot-cat:hover .foot-cat__sleep, .foot-cat:focus-visible .foot-cat__sleep { opacity: 0; }
+.foot-cat:hover .foot-cat__awake, .foot-cat:focus-visible .foot-cat__awake { opacity: 1; }
+.foot-cat:hover .foot-cat__zzz, .foot-cat:focus-visible .foot-cat__zzz { display: none; }
+.game { width: min(420px, calc(100vw - 32px)); padding: var(--space-24); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg, 20px); background: var(--color-bg-surface); color: var(--color-text-primary); }
+.game::backdrop { background: rgb(10 8 14 / .7); backdrop-filter: blur(4px); }
+.game__head { display: flex; justify-content: space-between; align-items: start; gap: var(--space-16); }
+.game__close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-border-default); background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.game__close:hover { background: var(--color-bg-surface-2); }
+.game__stats { display: flex; justify-content: space-between; margin-block: var(--space-16) var(--space-12); color: var(--color-text-muted); }
+.game__stats b { color: var(--color-text-primary); }
+.game__stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-border-default); }
+.game canvas { display: block; width: 100%; height: auto; background: #131117; touch-action: none; }
+.game__overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-16); padding: var(--space-24); text-align: center; background: rgb(19 17 23 / .82); color: #f3eff7; }
+.game__overlay[hidden] { display: none; }
+.game__overlay .c-muted { color: #a79fb2; }
+.game__msg { font: 400 20px/28px var(--font-serif); max-width: 26ch; }
+.game__note { margin-top: var(--space-12); }
